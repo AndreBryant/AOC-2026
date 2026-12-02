@@ -34,10 +34,10 @@ const solve = () => {
     if (top3.length < 3) {
       top3.push({ num, count });
     } else {
-      const maxCount = Math.max(...top3.map((item) => item.count));
-      if (count > maxCount) {
-        const maxIndex = top3.findIndex((item) => item.count === maxCount);
-        top3[maxIndex] = { num, count };
+      const minCount = Math.min(...top3.map((item) => item.count));
+      if (count > minCount) {
+        const minIndex = top3.findIndex((item) => item.count === minCount);
+        top3[minIndex] = { num, count };
       }
     }
   }
