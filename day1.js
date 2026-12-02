@@ -6,7 +6,7 @@ const getInput = async () => {
   try {
     const response = await fetch(inputUrl, {
       headers: {
-        Cookie: `session=${process.env.DAY_1_SESSION}`,
+        Cookie: `session=${process.env.SESSION}`,
       },
     });
 
@@ -14,9 +14,11 @@ const getInput = async () => {
       throw new Error(`HTTP error! Status ${response.status}.`);
     }
 
-    (await response.text())
-      .split("\n")
-      .forEach((line) => input.push(line.trim()));
+    (await response.text()).split("\n").forEach((line) => {
+      if (line.trim() !== "") {
+        input.push(line.trim());
+      }
+    });
   } catch (error) {
     console.error("Failed to Fetch Website", error.message);
   }
@@ -25,6 +27,7 @@ const getInput = async () => {
 const solve = () => {
   const records = {};
   let top3 = [];
+  let bottom3 = [];
 
   for (const num of input) {
     records[num] = (records[num] || 0) + 1;
@@ -40,9 +43,27 @@ const solve = () => {
         top3[minIndex] = { num, count };
       }
     }
+
+    if (bottom3.length < 3) {
+      bottom3.push({ num, count });
+    } else {
+      const maxCount = Math.max(...bottom3.map((item) => item.count));
+      if (count < maxCount) {
+        const maxIndex = bottom3.findIndex((item) => item.count === maxCount);
+        bottom3[maxIndex] = { num, count };
+      }
+    }
   }
 
-  console.log(top3.reduce((product, item) => product * Number(item.num), 1));
+  console.log(
+    "Part 1:",
+    top3.reduce((product, item) => product * Number(item.num), 1),
+  );
+  console.log(
+    "Part 2:",
+    bottom3.reduce((product, item) => product * Number(item.num), 1),
+  );
+  console.log(bottom3);
 };
 
 await getInput();
