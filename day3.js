@@ -55,12 +55,68 @@ const solve = (input) => {
     }
   }
 
-  console.log({ result });
+  return result;
+};
+
+const solve2 = (input) => {
+  let result = 0;
+  const ROWS = input.length;
+  const trees = [];
+
+  for (let y = 0; y < input.length; y++) {
+    for (let x = 0; x < input[y].length; x++) {
+      if (input[y][x] === "#") {
+        trees.push({ x, y });
+      }
+    }
+  }
+
+  const hasTree = (x, y) =>
+    y >= 0 && y < ROWS && x >= 0 && x < input[y].length && input[y][x] === "#";
+
+  for (let i = 0; i < trees.length; i++) {
+    for (let j = i + 1; j < trees.length; j++) {
+      const a = trees[i];
+      const b = trees[j];
+
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+
+      if (dx === 0 || dy === 0) continue;
+
+      const v1 = { x: -dx, y: dy };
+      const v2 = { x: dx, y: -dy };
+
+      // candidates
+      const [c1x, c1y] = [a.x + v1.y, a.y + v1.x];
+      const [d1x, d1y] = [b.x + v1.y, b.y + v1.x];
+
+      if (hasTree(c1x, c1y) && hasTree(d1x, d1y)) result++;
+
+      const [c2x, c2y] = [a.x + v2.y, a.y + v2.x];
+      const [d2x, d2y] = [b.x + v2.y, b.y + v2.x];
+
+      if (hasTree(c2x, c2y) && hasTree(d2x, d2y)) result++;
+    }
+  }
+
+  return Math.ceil(result / 4);
 };
 
 input = await getInput();
 // input = ["#.#.#", ".....", "#.#.#", ".....", "#.#.#"];
-// input = ["#####", "#####", "#####", "#####", "#####"];
+// input = [
+//   "#######",
+//   "#######",
+//   "#######",
+//   "#######",
+//   "#######",
+//   "#######",
+//   "#######",
+// ];
 // input = ["#...#..", ".......", "...#..#", ".......", "#...#..", "...#..#"];
 console.log(input.join("\n"));
-solve(input);
+
+const result1 = solve(input);
+const result2 = solve2(input);
+console.log({ result1, result2, total: result1 + result2 });
