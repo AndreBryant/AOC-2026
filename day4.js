@@ -1,6 +1,6 @@
 import "dotenv/config";
 
-let input, result;
+let input, result1, result2;
 const inputUrl = "https://adventofcode.com/2026/day/4/input";
 const getInput = async () => {
   try {
@@ -63,7 +63,13 @@ const solve = (input) => {
   return answer;
 };
 
+const solve2 = (input) => {
+  const largeBarcode = input.join("");
+  return solve([largeBarcode]);
+};
+
 input = await getInput();
 // input = ["rgbrgbrgbr", "?rv", "o??v???y", "??bg?v??", "??b?????", "???"];
-result = solve(input);
-console.log({ result });
+result1 = solve(input);
+result2 = solve2(input);
+console.log({ Part1: result1, Part2: result2 });
