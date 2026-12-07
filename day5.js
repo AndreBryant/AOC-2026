@@ -21,25 +21,6 @@ const getInput = async () => {
   return "";
 };
 
-// stolen from google
-function getPermutationsWithReplacement(arr, r = arr.length) {
-  if (r === 0) return [[]];
-  if (r < 0) return [];
-
-  const result = [];
-
-  for (let i = 0; i < arr.length; i++) {
-    const current = arr[i];
-    const subPerms = getPermutationsWithReplacement(arr, r - 1);
-
-    for (const perm of subPerms) {
-      result.push([current, ...perm]);
-    }
-  }
-
-  return result;
-}
-
 const inputButtons = {
   "[5]": (current) => (current === "0" ? "5" : current + "5"),
   "[9]": (current) => (current === "0" ? "9" : current + "9"),
