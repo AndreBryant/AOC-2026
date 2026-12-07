@@ -119,7 +119,7 @@ const input = await getInput();
 // const input = "[9] [*9] [/2] [1->9] [oct] [bksp]".split(" ");
 
 const result1 = solveByBFS(input, 3);
-const result2 = solveByBFS(input, 8, 10000);
+const result2 = solveByBFS(input, 1000, 10000);
 
 console.log({ result1, result2 });
 
