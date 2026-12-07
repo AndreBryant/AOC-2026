@@ -1,7 +1,3 @@
-/**
- * USE BFS TO FIND ALL POSSIBLE COMBINATIONS OF BUTTONS
- */
-
 import "dotenv/config";
 
 const inputUrl = "https://adventofcode.com/2026/day/5/input";
@@ -84,37 +80,6 @@ const solveByBFS = (buttons, maxPresses, limit = Infinity) => {
   return [...visited].reduce((acc, num) => acc + Number(num), 0);
 };
 
-const solve = (permutations) => {
-  const encountered = new Set();
-
-  for (const p of permutations) {
-    let current = "0";
-
-    for (const i of p) {
-      current = inputButtons[i](current);
-    }
-
-    encountered.add(Number(current));
-  }
-  return [...encountered].reduce((acc, num) => acc + Number(num), 0);
-};
-
-const solve2 = (permutations) => {
-  const encountered = new Set();
-
-  for (const p of permutations) {
-    let current = "0";
-
-    for (const i of p) {
-      const newVal = inputButtons[i](current);
-      if (newVal < 10000) current = newVal;
-    }
-
-    encountered.add(Number(current));
-  }
-  return [...encountered].reduce((acc, num) => acc + Number(num), 0);
-};
-
 const input = await getInput();
 // const input = "[9] [*9] [/2] [1->9] [oct] [bksp]".split(" ");
 
@@ -122,14 +87,3 @@ const result1 = solveByBFS(input, 3);
 const result2 = solveByBFS(input, 1000, 10000);
 
 console.log({ result1, result2 });
-
-// Not Efficient
-// const permutations1 = Array.from({ length: 3 }, (_, i) =>
-//   getPermutationsWithReplacement(input, i + 1),
-// ).flat();
-// result1 = solve(permutations1);
-
-// const permutations2 = Array.from({ length: 8 }, (_, i) =>
-//   getPermutationsWithReplacement(input, i + 1),
-// ).flat();
-// result2 = solve2(permutations2);
